@@ -1,5 +1,6 @@
 import Ajv from 'ajv';
 import { ValidateFunction, DefinedError } from 'ajv';
+import { readFileSync } from 'fs';
 import fs from 'fs';
 import path from 'path';
 import yaml from 'js-yaml';
@@ -8,6 +9,10 @@ import { rootPath } from '../paths';
 
 type Configuration = { [key: string]: any };
 type ConfigurationDefaults = { [namespaceId: string]: Configuration };
+  public get version(): string {
+    return JSON.parse(readFileSync('./package.json', 'utf-8')).version ?? '0.0.0';
+  }
+
 export type Migration = (
   configRootFullPath: string,
   configRootTemplateFullPath: string
